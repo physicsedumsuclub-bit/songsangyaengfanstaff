@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืนยันสิทธิ์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* เพิ่มฟอนต์ภาษาไทยที่สวยงาม */
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap');
+        body { font-family: 'Kanit', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-grow flex items-center justify-center p-4 py-8 hidden">
+        <form id="confirmationForm" class="w-full max-w-2xl bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+            <div class="text-center mb-6 border-b pb-4">
+                <img id="logo" src="" alt="Camp Logo" class="mx-auto h-24 w-auto mb-2">
+                <h1 id="webname" class="text-2xl md:text-3xl font-bold text-gray-800"></h1>
+                <p class="text-gray-500 mt-1">ฟอร์มยืนยันสิทธิ์พี่ค่าย</p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Personal Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="studentId" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-id-card w-4 mr-2 text-gray-400"></i>รหัสนิสิต</label>
+                        <input type="text" id="studentId" name="studentId" class="w-full p-2.5 border border-gray-300 rounded-md bg-gray-50 focus:outline-none" readonly>
+                    </div>
+                     <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-user w-4 mr-2 text-gray-400"></i>ชื่อ-นามสกุล</label>
+                        <input type="text" id="fullName" name="fullName" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                     <div>
+                        <label for="nickname" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-user-tag w-4 mr-2 text-gray-400"></i>ชื่อเล่นในค่าย</label>
+                        <input type="text" id="nickname" name="nickname" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-envelope w-4 mr-2 text-gray-400"></i>อีเมล</label>
+                        <input type="email" id="email" name="email" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="example@gmail.com" required>
+                    </div>
+                </div>
+
+                <!-- Additional Details -->
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="tshirtSize" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-tshirt w-4 mr-2 text-gray-400"></i>ขนาดเสื้อ</label>
+<select id="tshirtSize" name="tshirtSize" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                            <option value="" disabled selected>-- เลือกขนาดเสื้อ --</option>
+                            <option value="S">S (รอบอก 32" / ยาว 25")</option>
+                            <option value="M">M (รอบอก 36" / ยาว 27")</option>
+                            <option value="L">L (รอบอก 40" / ยาว 29")</option>
+                            <option value="XL">XL (รอบอก 44" / ยาว 30")</option>
+                            <option value="2XL">2XL (รอบอก 48" / ยาว 31")</option>
+                            <option value="3XL">3XL (รอบอก 50" / ยาว 32")</option>
+                            <option value="4XL">4XL (รอบอก 52" / ยาว 33")</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-phone w-4 mr-2 text-gray-400"></i>เบอร์โทรศัพท์</label>
+                        <input type="tel" id="phone" name="phone" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="08xxxxxxxx" required>
+                    </div>
+                 </div>
+                 <div>
+                    <label for="foodAllergy" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-utensils w-4 mr-2 text-gray-400"></i>ข้อมูลการแพ้อาหาร (ถ้าไม่มีให้ใส่ "-")</label>
+                    <input type="text" id="foodAllergy" name="foodAllergy" value="-" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                 <div>
+                    <label for="disease" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-heartbeat w-4 mr-2 text-gray-400"></i>ข้อมูลโรคประจำตัว (ถ้าไม่มีให้ใส่ "-")</label>
+                    <input type="text" id="disease" name="disease" value="-" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                 <div>
+                    <label for="drugAllergy" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fas fa-pills w-4 mr-2 text-gray-400"></i>ข้อมูลการแพ้ยา (ถ้าไม่มีให้ใส่ "-")</label>
+                    <input type="text" id="drugAllergy" name="drugAllergy" value="-" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+<!-- [แก้ไข] Social Media Section -->
+                <div class="border-t pt-6 space-y-4">
+                    <h3 class="text-lg font-semibold text-gray-800">ข้อมูลโซเชียลมีเดีย</h3>
+                    <div>
+                        <label for="lineId" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fab fa-line w-4 mr-2 text-green-500"></i>LINE</label>
+                        <input type="text" id="lineId" name="lineId" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="เบอร์โทรหรือ ID LINE ก็ได้">
+                    </div>
+                    <div>
+                        <label for="facebook" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fab fa-facebook w-4 mr-2 text-blue-600"></i>Facebook</label>
+                        <input type="text" id="facebook" name="facebook" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="ชื่อ Facebook หรือ URL โปรไฟล์ก็ได้">
+                    </div>
+                    <div>
+                        <label for="instagram" class="block text-sm font-medium text-gray-700 mb-1 flex items-center"><i class="fab fa-instagram w-4 mr-2 text-pink-500"></i>Instagram</label>
+                        <input type="text" id="instagram" name="instagram" class="w-full p-2.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="ชื่อ Instagram หรือ URL โปรไฟล์ก็ได้">
+                    </div>
+                </div>
+                
+                <!-- Payment Section -->
+                <div class="border-t pt-6 space-y-4">
+                    <h3 class="text-lg font-semibold text-gray-800 flex items-center"><i class="fas fa-money-bill-wave w-5 mr-2 text-green-600"></i>รายละเอียดการชำระเงิน</h3>
+                    <div id="payment-details" class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-md text-blue-800 space-y-1">
+                       <!-- Payment details will be injected here -->
+                    </div>
+                    <div>
+                        <label for="slipUpload" class="block text-sm font-medium text-gray-700 mb-1">แนบรูปสลิปโอนเงิน (ไฟล์รูปภาพ ไม่เกิน 10MB)</label>
+                        <input type="file" id="slipUpload" name="slipUpload" accept="image/png, image/jpeg, image/gif" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" required>
+                        <img id="slipPreview" src="#" alt="ตัวอย่างสลิป" class="hidden mt-4 max-h-60 rounded-md shadow-sm mx-auto"/>
+                    </div>
+                </div>
+
+                <!-- Submission -->
+                <div class="border-t pt-6">
+                    <button type="submit" id="submitButton" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-transform transform hover:scale-105 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>ส่งข้อมูลการยืนยันสิทธิ์</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+    
+    <!-- Success/Message Display -->
+    <div id="message-container" class="hidden flex-grow items-center justify-center p-4">
+        <div class="w-full max-w-2xl bg-white p-8 rounded-2xl shadow-lg text-center">
+            <div id="message-icon" class="text-green-500 mb-4"><i class="fas fa-check-circle fa-4x"></i></div>
+            <h2 id="message-title" class="text-2xl font-bold text-gray-800 mb-2"></h2>
+            <div id="message-body" class="text-gray-600 bg-gray-50 p-4 rounded-lg border text-left"></div>
+            <a href="index.html" class="mt-6 inline-block w-full bg-gray-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-gray-600 transition">
+                <i class="fas fa-home mr-2"></i>กลับไปหน้าตรวจสอบผล
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="bg-white text-center text-gray-600 p-4 shadow-inner">
+        <p class="font-semibold">ข้อมูลการติดต่อทีมงาน</p>
+        <div class="flex justify-center gap-4 mt-2">
+            <a href="https://www.facebook.com/profile.php?id=100095458562483" target="_blank" class="hover:text-blue-600 transition"><i class="fab fa-facebook-square fa-2x"></i></a>
+            <a href="https://www.instagram.com/physicsedu_msu" target="_blank" class="hover:text-pink-500 transition"><i class="fab fa-instagram-square fa-2x"></i></a>
+        </div>
+    </footer>
+    
+    <div id="loading-overlay" class="fixed inset-0 bg-white flex flex-col items-center justify-center z-50">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-500"></div>
+        <p class="mt-4 text-gray-600 text-lg">กำลังเตรียมฟอร์ม...</p>
+    </div>
+
+    <script>
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbyH1f6UQv2tmokueZwSozeHk3jmfsUpeobC_fbSP3bSMusXrWzFloTjuz1JpRm5mIV7/exec';
+
+        const form = document.getElementById('confirmationForm');
+        const submitButton = document.getElementById('submitButton');
+        const mainContent = document.getElementById('main-content');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const messageContainer = document.getElementById('message-container');
+        const slipUpload = document.getElementById('slipUpload');
+        const slipPreview = document.getElementById('slipPreview');
+
+        // --- Page Load Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = sessionStorage.getItem('authToken');
+            const studentId = sessionStorage.getItem('studentId');
+            const studentDataJSON = sessionStorage.getItem('studentData');
+
+            if (!token || !studentId || !studentDataJSON) {
+                alert('เซสชันไม่สมบูรณ์ กรุณาตรวจสอบผลการคัดเลือกอีกครั้ง');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const studentData = JSON.parse(studentDataJSON);
+
+            document.getElementById('studentId').value = studentId;
+            document.getElementById('fullName').value = studentData.fullName;
+            document.getElementById('nickname').value = studentData.nickname;
+            
+            const settings = JSON.parse(sessionStorage.getItem('campSettings'));
+            if(settings){
+                document.title = `ยืนยันสิทธิ์ - ${settings.webname}`;
+                document.getElementById('logo').src = settings.logo;
+                document.getElementById('webname').textContent = settings.webname;
+                const paymentDetails = `
+                    <p>กรุณาชำระเงินจำนวน <strong>${settings.amount} บาท</strong> เพื่อยืนยันสิทธิ์</p>
+                    <p><strong>ธนาคาร:</strong> ${settings.bank}</p>
+                    <p><strong>เลขที่บัญชี:</strong> ${settings.bankid}</p>
+                    <p><strong>ชื่อบัญชี:</strong> ${settings.bankname}</p>
+                `;
+                document.getElementById('payment-details').innerHTML = paymentDetails;
+            }
+
+            loadingOverlay.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+        });
+        
+        // --- Event Listeners ---
+        slipUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                if(file.size > 10 * 1024 * 1024) { // 10MB
+                    alert('ขนาดไฟล์เกิน 10MB กรุณาเลือกไฟล์ใหม่');
+                    e.target.value = '';
+                    slipPreview.classList.add('hidden');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    slipPreview.src = event.target.result;
+                    slipPreview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showLoadingButton(true);
+
+            const file = slipUpload.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = async () => {
+                const base64File = reader.result.split(',')[1];
+                
+                const studentData = JSON.parse(sessionStorage.getItem('studentData'));
+                
+                const formData = {
+                    token: sessionStorage.getItem('authToken'),
+                    studentId: document.getElementById('studentId').value,
+                    fullName: document.getElementById('fullName').value,
+                    nickname: document.getElementById('nickname').value,
+                    department: studentData.department, // [เพิ่ม] ดึงสายงานจาก sessionStorage
+                    email: document.getElementById('email').value,
+                    tshirtSize: document.getElementById('tshirtSize').value,
+                    phone: document.getElementById('phone').value,
+                    foodAllergy: document.getElementById('foodAllergy').value,
+                    disease: document.getElementById('disease').value,
+                    drugAllergy: document.getElementById('drugAllergy').value,
+                    lineId: document.getElementById('lineId').value,       // [เพิ่ม]
+                    facebook: document.getElementById('facebook').value,   // [เพิ่ม]
+                    instagram: document.getElementById('instagram').value, // [เพิ่ม]
+                    file: { name: file.name, type: file.type, base64: base64File }
+                };
+
+                try {
+                    const response = await fetch(GAS_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'submitConfirmation', data: formData })
+                    });
+                    const result = await response.json();
+
+                    if(result.success){
+                        displaySuccessMessage(result.message);
+                        sessionStorage.removeItem('authToken');
+                        sessionStorage.removeItem('studentId');
+                        sessionStorage.removeItem('studentData');
+                    } else { throw new Error(result.message); }
+                } catch (error) {
+                     alert('เกิดข้อผิดพลาดในการส่งข้อมูล: ' + error.message);
+                     showLoadingButton(false);
+                }
+            };
+            
+            reader.onerror = error => {
+                alert('เกิดข้อผิดพลาดในการอ่านไฟล์: ' + error);
+                showLoadingButton(false);
+            };
+
+            reader.readAsDataURL(file);
+        });
+        
+        function showLoadingButton(isLoading) {
+             if (isLoading) {
+                submitButton.disabled = true;
+                submitButton.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>กำลังส่งข้อมูล...`;
+            } else {
+                submitButton.disabled = false;
+                submitButton.innerHTML = `<i class="fas fa-paper-plane"></i><span>ส่งข้อมูลการยืนยันสิทธิ์</span>`;
+            }
+        }
+        
+        // --- [แก้ไข] ฟังก์ชันนี้ถูกปรับปรุง ---
+        function displaySuccessMessage(message) {
+            const urlRegex = /\((https?:\/\/[^\s)]+)\)/;
+            const match = message.match(urlRegex);
+            
+            let finalHtmlContent = message.replace(/\n/g, '<br>');
+
+            if (match && match[1]) {
+                const url = match[1];
+                const buttonHtml = `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-block w-full my-3 bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition text-center">
+                                        คลิกเพื่อเข้าร่วมกลุ่ม
+                                    </a>`;
+                const textToReplaceRegex = /คลิกที่นี่เพื่อเข้าร่วมกลุ่ม\s*\((https?:\/\/[^\s)]+)\)/g;
+                finalHtmlContent = finalHtmlContent.replace(textToReplaceRegex, buttonHtml);
+            }
+
+            mainContent.classList.add('hidden');
+            document.getElementById('message-title').textContent = 'ส่งข้อมูลสำเร็จ!';
+            document.getElementById('message-body').innerHTML = finalHtmlContent;
+            messageContainer.classList.remove('hidden');
+            messageContainer.classList.add('flex');
+        }
+    </script>
+</body>
+</html>
